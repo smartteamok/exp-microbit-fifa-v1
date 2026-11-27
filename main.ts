@@ -221,6 +221,7 @@ namespace beatMundial {
     //% group="Events"
     //% color="#F28B3A"
     //% weight=95
+    //% advanced=true
     export function alMoverJoystick(direccion: BeatJoystickDireccion, puerto: BeatPuertoUno, handler: () => void): void {
         vigilar(() => joystickEnDireccion(direccion, puerto), handler);
     }
@@ -233,6 +234,7 @@ namespace beatMundial {
     //% group="Events"
     //% color="#F28B3A"
     //% weight=94
+    //% advanced=true
     export function alPulsarJoystick(puerto: BeatPuertoUno, handler: () => void): void {
         vigilar(() => joystickPulsado(puerto), handler);
     }
@@ -246,6 +248,7 @@ namespace beatMundial {
     //% group="Events"
     //% color="#F28B3A"
     //% weight=93
+    //% advanced=true
     export function alSeguirLinea(posicion: BeatPosicionLinea, puerto: BeatPuertoUno, handler: () => void): void {
         vigilar(() => siguelineas(posicion, puerto), handler);
     }
@@ -284,6 +287,7 @@ namespace beatMundial {
     //% group="Logic inputs"
     //% color="#F28B3A"
     //% weight=88
+    //% advanced=true
     export function joystickPulsado(puerto: BeatPuertoUno): boolean {
         pins.setPull(DigitalPin.P10, PinPullMode.PullUp);
         return pins.digitalReadPin(DigitalPin.P10) == 0;
@@ -298,6 +302,7 @@ namespace beatMundial {
     //% group="Logic inputs"
     //% color="#F28B3A"
     //% weight=87
+    //% advanced=true
     export function siguelineas(posicion: BeatPosicionLinea, puerto: BeatPuertoUno): boolean {
         let valIzq = pins.analogReadPin(AnalogPin.P10);
         let valCen = pins.analogReadPin(AnalogPin.P1);
@@ -437,6 +442,7 @@ namespace beatMundial {
     //% group="Numeric inputs"
     //% color="#F28B3A"
     //% weight=76
+    //% advanced=true
     export function leerPotenciometro(puerto: BeatPuertoAnalog): number {
         return pins.analogReadPin(getAnalogPin(puerto));
     }
@@ -450,6 +456,7 @@ namespace beatMundial {
     //% group="Numeric inputs"
     //% color="#F28B3A"
     //% weight=75
+    //% advanced=true
     export function leerJoystick(eje: BeatJoystickEje, puerto: BeatPuertoUno): number {
         if (eje == BeatJoystickEje.EjeY) return pins.analogReadPin(AnalogPin.P2);
         return pins.analogReadPin(AnalogPin.P1);
@@ -464,6 +471,7 @@ namespace beatMundial {
     //% group="Numeric inputs"
     //% color="#F28B3A"
     //% weight=74
+    //% advanced=true
     export function leerNivelColor(canal: BeatColorCanal, puerto: BeatPuertoI2C): number {
         const rgb = tcs34725ReadRgb();
         switch (canal) {
@@ -540,6 +548,7 @@ namespace beatMundial {
     //% group="Outputs"
     //% color="#D9591A"
     //% weight=69
+    //% advanced=true
     export function tiraRgbLed(leds: string, r: number, g: number, b: number, puerto: BeatPuerto): void {
         const tono = (clamp(r, 0, 255) << 16) | (clamp(g, 0, 255) << 8) | clamp(b, 0, 255);
         tiraRgbPintar(leds, tono, puerto);
@@ -593,6 +602,7 @@ namespace beatMundial {
     //% group="Outputs"
     //% color="#D9591A"
     //% weight=66
+    //% advanced=true
     export function matrizDesplazar(texto: string, puerto: BeatPuertoI2C): void {
         matrizDesplazarTexto(texto);
     }
@@ -637,6 +647,7 @@ namespace beatMundial {
     //% group="Outputs"
     //% color="#D9591A"
     //% weight=63
+    //% advanced=true
     export function lcdMostrar(texto: string, x: number, y: number, puerto: BeatPuertoI2C): void {
         lcdEnsureInit();
         lcdSetCursor(x, y);
@@ -677,6 +688,8 @@ namespace beatMundial {
     }
 
     // --- SUBCATEGORÍA "… MÁS" (advanced=true: aparece en el índice bajo FIFA Foundation) ---
+    // Además de este bloque, varios bloques de cada grupo llevan advanced=true: conservan
+    // su grupo, así que en "… más" aparecen bajo los mismos títulos (Eventos, Salidas, etc.).
 
     /**
      * Disables or enables the micro:bit's display (LED matrix).
@@ -716,6 +729,7 @@ namespace beatMundial {
     //% group="Motors"
     //% color="#9E3E10"
     //% weight=49
+    //% advanced=true
     export function moverVelocidad(direccion: BeatDireccion, motor: BeatMotor, velocidad: number): void {
         let pwm = pins.map(velocidad, 0, 100, 0, 1023);
         if (pwm < 0) pwm = 0;
@@ -813,6 +827,7 @@ namespace beatMundial {
     //% group="Motors"
     //% color="#9E3E10"
     //% weight=46
+    //% advanced=true
     export function servoMoverGradual(grados: number, ms: number, puerto: BeatPuerto): void {
         const pin = getPinPwm(puerto);
         const target = clampServoAngle(grados);

@@ -7,14 +7,22 @@ Los bloques se agrupan según lo que hacen o devuelven, y cada grupo tiene su to
 
 | Grupo | Color | Bloques |
 |---|---|---|
-| Eventos | naranja claro | al pulsar BOTÓN, al tocar TÁCTIL, si hay OBSTÁCULO, si DISTANCIA es menor a, al detectar COLOR, al mover JOYSTICK hacia +X/-X/+Y/-Y, al pulsar BOTÓN del JOYSTICK, al seguir LÍNEA |
-| Entradas lógicas | naranja claro | BOTÓN, TÁCTIL, JOYSTICK pulsado, LÍNEA, COLOR detectado, OBSTÁCULO |
-| Entradas numéricas | naranja claro | DISTANCIA, TEMPERATURA / HUMEDAD (DHT11), LUZ, HUMEDAD DEL SUELO, POTENCIÓMETRO, JOYSTICK X/Y, nivel de COLOR |
-| Salidas | naranja medio | LED (prender/apagar y brillo), COLOR RGB (tira de 6 LEDs), MATRIZ 8x8 (texto o número), LCD (texto o número) |
-| Motores | naranja oscuro | MOTOR, SERVO, HÉLICE |
+| Eventos | naranja claro | al pulsar BOTÓN, al tocar TÁCTIL, si hay OBSTÁCULO, si DISTANCIA es menor a, al detectar COLOR |
+| Entradas lógicas | naranja claro | BOTÓN, TÁCTIL, COLOR detectado, OBSTÁCULO |
+| Entradas numéricas | naranja claro | DISTANCIA, TEMPERATURA / HUMEDAD (DHT11), LUZ, HUMEDAD DEL SUELO |
+| Salidas | naranja medio | LED (prender/apagar y brillo), COLOR RGB (selector de color y apagar), MATRIZ 8x8 (dibujar, número y borrar), LCD (número y borrar) |
+| Motores | naranja oscuro | MOTOR (sin velocidad y parar), SERVO, HÉLICE |
 
-La subcategoría **••• más**, en el índice debajo de FIFA Foundation, tiene el bloque
-"[deshabilitar ▾] PANTALLA del micro:bit".
+La subcategoría **••• más**, en el índice debajo de FIFA Foundation, tiene los bloques
+menos usados, ordenados en los mismos grupos:
+
+| Grupo | Bloques |
+|---|---|
+| Eventos | al mover JOYSTICK hacia +X/-X/+Y/-Y, al pulsar BOTÓN del JOYSTICK, al seguir LÍNEA |
+| Entradas lógicas | JOYSTICK pulsado, LÍNEA |
+| Entradas numéricas | POTENCIÓMETRO, JOYSTICK X/Y, nivel de COLOR |
+| Salidas | mostrar COLOR RGB R G B, desplazar en MATRIZ (texto), escribir en LCD (texto), [deshabilitar ▾] PANTALLA del micro:bit |
+| Motores | mover MOTOR a velocidad, mover SERVO gradualmente |
 
 ## Qué maneja
 - Motores DC con control de dirección y velocidad.
